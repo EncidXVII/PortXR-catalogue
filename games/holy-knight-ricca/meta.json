@@ -1,0 +1,62 @@
+{
+  "game": "Holy Knight Ricca",
+  "slug": "holy-knight-ricca",
+  "engine": "Unity",
+  "engineVersion": "2021.3.29f1",
+  "scriptingBackend": "IL2CPP",
+  "exe": "HolyKnightRicca.exe",
+  "author": "nao94059",
+  "version": "1.0.0",
+  "issues": [
+    {
+      "tag": "cutscenes",
+      "note": "Novel (SceneANV) scenes use hand-drawn cameras; without the script they stay on the flat panel instead of rendering in VR.",
+      "mode": "Full VR",
+      "fixed": true
+    },
+    {
+      "tag": "camera",
+      "note": "Split-screen novel cuts alternated between the two viewpoints; fixed by PortXR holding the head camera at its draw pace.",
+      "mode": "Full VR",
+      "fixed": true
+    },
+    {
+      "tag": "ui",
+      "note": "The action-part menu, and a few dialogue windows, appear twice (near and far) and flicker. Still usable.",
+      "mode": "Full VR",
+      "fixed": false
+    },
+    {
+      "tag": "visual",
+      "note": "In some church scenes the floor is drawn twice and flickers. Novel scenes are unaffected.",
+      "mode": "Full VR",
+      "fixed": false
+    }
+  ],
+  "reports": [
+    {
+      "by": "nao94059",
+      "date": "2026-12-13",
+      "portxr": "0.7.5",
+      "headset": "Quest 2 (Meta Quest Link)",
+      "os": "Windows",
+      "mode": "Full VR",
+      "rating": "playable",
+      "withFiles": true,
+      "issue": 2,
+      "note": "Played from the start through the final stage and ending, plus the mob-rush and boss-rush stages, in full VR. No progression-blocking problems. Known issues: the action menu and a few dialogue windows appear twice (near and far) and flicker; in some church scenes the floor is drawn twice and flickers; characters wait in T-pose during scene transitions. Needs a PortXR build with HandDrawnCamera and EffectsOff support (v0.7.5-test-6e0358c or later)."
+    }
+  ],
+  "hasOnlineMultiplayer": false,
+  "hasAntiCheat": false,
+  "containsCode": true,
+  "files": [
+    {
+      "path": "script.lua",
+      "kind": "script",
+      "about": "Novel scenes: follow the hand-drawn ACTCamera in full VR and drop DepthOfField/AutoExposure from the headset view."
+    }
+  ],
+  "notes": "The novel (SceneANV) scenes draw their cameras by hand, so the script turns on HandDrawnCamera for ACTCamera while those scenes run and turns it off again afterwards. It also leaves DepthOfField and AutoExposure out of the headset view: the depth of field made some cuts look soft, and AutoExposure made characters flicker white in one scene. Arrow keys, PgUp/PgDn and Home nudge the viewpoint. Tested on game v1.4.1 (Japanese).",
+  "lastUpdated": "2026-12-13"
+}
