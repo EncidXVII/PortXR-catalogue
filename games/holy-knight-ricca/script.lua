@@ -1,6 +1,5 @@
 -- Holy Knight Ricca (Unity 2021.3.29f1, IL2CPP) - PortXR script
--- PortXR version: 0.7.5 test builds with HandDrawnCamera and EffectsOff
---   (v0.7.5-test-6e0358c or later)
+-- PortXR version: 0.7.6 or later (HandDrawnCamera and EffectsOff)
 -- Tested on: Quest 2 (Meta Quest Link), Windows, game v1.4.1 (Japanese)
 -- Fixes: novel (SceneANV) scenes render in full VR instead of staying on
 --   the flat panel; soft-looking cuts (DepthOfField) and white flicker
@@ -26,6 +25,15 @@ local anv_active = false
 local poll_timer = 0
 local eye = { x = 0, y = 0, z = 0 }
 local STEP = 0.05
+local held = {}
+
+-- One step per key press, not one per frame while the key is held.
+local function pressed(vk)
+  local down = portxr.key(vk)
+  local now = down and not held[vk]
+  held[vk] = down
+  return now
+end
 
 local function set_anv(on, scene)
   anv_active = on
@@ -43,15 +51,16 @@ local function set_anv(on, scene)
 end
 
 function on_frame(dt)
-  -- Viewpoint nudge keys.
+  -- Viewpoint nudge keys, as Windows virtual-key codes: left, right, up,
+  -- down, PgUp, PgDn, Home.
   local moved = false
-  if portxr.key("Left") then eye.x = eye.x - STEP; moved = true end
-  if portxr.key("Right") then eye.x = eye.x + STEP; moved = true end
-  if portxr.key("Up") then eye.z = eye.z + STEP; moved = true end
-  if portxr.key("Down") then eye.z = eye.z - STEP; moved = true end
-  if portxr.key("PageUp") then eye.y = eye.y + STEP; moved = true end
-  if portxr.key("PageDown") then eye.y = eye.y - STEP; moved = true end
-  if portxr.key("Home") then eye = { x = 0, y = 0, z = 0 }; moved = true end
+  if pressed(0x25) then eye.x = eye.x - STEP; moved = true end
+  if pressed(0x27) then eye.x = eye.x + STEP; moved = true end
+  if pressed(0x26) then eye.z = eye.z + STEP; moved = true end
+  if pressed(0x28) then eye.z = eye.z - STEP; moved = true end
+  if pressed(0x21) then eye.y = eye.y + STEP; moved = true end
+  if pressed(0x22) then eye.y = eye.y - STEP; moved = true end
+  if pressed(0x24) then eye = { x = 0, y = 0, z = 0 }; moved = true end
   if moved then
     local ok, err = pcall(portxr.eye_offset, eye.x, eye.y, eye.z)
     portxr.log("[RiccaCam] eye_offset " .. eye.x .. "," .. eye.y .. "," ..
